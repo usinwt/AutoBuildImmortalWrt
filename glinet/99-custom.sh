@@ -102,7 +102,8 @@ uci commit
 
 # 设置编译作者信息
 FILE_PATH="/etc/openwrt_release"
-NEW_DESCRIPTION="Packaged by wukongdaily"
-sed -i "s/DISTRIB_DESCRIPTION='[^']*'/DISTRIB_DESCRIPTION='$NEW_DESCRIPTION'/" "$FILE_PATH"
-
+sed -i "s/ r[^']*/'/" "$FILE_PATH"
+sed -i "s/\(DISTRIB_DESCRIPTION='[^']*\)'/\1 Packaged by S.x'/" "$FILE_PATH"
+#NEW_DESCRIPTION="Packaged by S.x"
+#sed -i "s/DISTRIB_DESCRIPTION='[^']*'/DISTRIB_DESCRIPTION='$NEW_DESCRIPTION'/" "$FILE_PATH"
 exit 0

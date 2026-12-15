@@ -215,18 +215,8 @@ EOF
 else
     echo "未检测到 Docker，跳过防火墙配置。"
 fi
-# 自定义 LuCI 右下角 footer 文字 (Powered by S.x)
-# Argon 3.x 用 ucode 模板，老版 argon 用 lua view，双保险
-for f in \
-    /usr/share/ucode/luci/template/themes/argon/footer.ut \
-    /usr/share/ucode/luci/template/themes/argon/footer_login.ut; do
-    if [ -f "$f" ]; then
-        sed -i 's|^\[Powered by.*|Powered by S.x|' "$f"
-        echo "patched footer: $f" >>$LOGFILE
-    fi
-done
-for f in $(grep -rl "Powered by" /usr/lib/lua/luci/view/themes/argon/ 2>/dev/null); do
-    sed -i 's|Powered by.*|Powered by S.x|' "$f"
-done
+# 右下角 "Powered by S.x" 已通过 files/usr/share/ucode/luci/template/themes/argon/footer.ut 覆盖实现。
+# 注意：不要在运行时用 sed 改 /rom 下的 ucode 模板——它挂在只读 squashfs 上，sed -i 会失败；
+# 老版 lua view 的路径在 Argon 3.x 也不存在。故此处不再做 footer 兜底。
 
 exit 0

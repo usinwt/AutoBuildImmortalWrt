@@ -215,8 +215,17 @@ EOF
 else
     echo "未检测到 Docker，跳过防火墙配置。"
 fi
-# 自定义 LuCI 右下角 footer 文字
-for f in $(grep -rl "Powered by" /usr/lib/lua/luci/view/themes/argon/ /www/luci-static/argon/ 2>/dev/null); do
+# 自定义 LuCI 右下角 footer 文字 (Powered by S.x)
+# Argon 3.x 用 ucode 模板，老版 argon 用 lua view，双保险
+for f in \
+    /usr/share/ucode/luci/template/themes/argon/footer.ut \
+    /usr/share/ucode/luci/template/themes/argon/footer_login.ut; do
+    if [ -f "$f" ]; then
+        sed -i 's|^\[Powered by.*|Powered by S.x|' "$f"
+        echo "patched footer: $f" >>$LOGFILE
+    fi
+done
+for f in $(grep -rl "Powered by" /usr/lib/lua/luci/view/themes/argon/ 2>/dev/null); do
     sed -i 's|Powered by.*|Powered by S.x|' "$f"
 done
 

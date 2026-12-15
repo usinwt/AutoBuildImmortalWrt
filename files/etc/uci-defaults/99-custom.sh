@@ -215,5 +215,9 @@ EOF
 else
     echo "未检测到 Docker，跳过防火墙配置。"
 fi
+# 自定义 LuCI 右下角 footer 文字
+for f in $(grep -rl "Powered by" /usr/lib/lua/luci/view/themes/argon/ /www/luci-static/argon/ 2>/dev/null); do
+    sed -i 's|Powered by.*|Powered by S.x|' "$f"
+done
 
 exit 0

@@ -50,8 +50,8 @@ PACKAGES="$PACKAGES curl"
 PACKAGES="$PACKAGES luci-i18n-diskman-zh-cn"
 PACKAGES="$PACKAGES luci-i18n-firewall-zh-cn"
 PACKAGES="$PACKAGES luci-theme-argon"
-PACKAGES="$PACKAGES luci-app-argon-config"
-PACKAGES="$PACKAGES luci-i18n-argon-config-zh-cn"
+# Argon 3.x 已将 argon-config 合并进主题本体，不再单独安装 luci-app-argon-config / luci-i18n-argon-config-zh-cn，
+# 否则会出现配置页重复 / 文件被主题覆盖。
 PACKAGES="$PACKAGES luci-i18n-ttyd-zh-cn"
 PACKAGES="$PACKAGES luci-app-passwall"
 PACKAGES="$PACKAGES luci-i18n-passwall-zh-cn"
@@ -78,8 +78,11 @@ PACKAGES="$PACKAGES $CUSTOM_PACKAGES"
 
 # 判断是否需要编译 Docker 插件
 if [ "$INCLUDE_DOCKER" = "yes" ]; then
+    # 注意: 只装语言包不会装上 Docker 本体, 必须把本体和管理界面一起打进去
+    PACKAGES="$PACKAGES dockerd"
+    PACKAGES="$PACKAGES luci-app-dockerman"
     PACKAGES="$PACKAGES luci-i18n-dockerman-zh-cn"
-    echo "Adding package: luci-i18n-dockerman-zh-cn"
+    echo "Adding packages: dockerd luci-app-dockerman luci-i18n-dockerman-zh-cn"
 fi
 
 # 若构建openclash 则添加内核

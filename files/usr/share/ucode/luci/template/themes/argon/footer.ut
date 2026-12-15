@@ -1,0 +1,5 @@
+{# Argon is a clean HTML5 theme for LuCI. ... -#}
+
+Powered by S.x
+
+{% include('themes/' + theme + '/page_scripts', { is_login: false }) %}
